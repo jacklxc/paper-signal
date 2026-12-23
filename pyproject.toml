@@ -1,0 +1,64 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "paper-signal"
+version = "0.1.0"
+description = "Attention-first literature discovery pipeline across arXiv, OpenAlex, and Semantic Scholar with local/cloud LLM triage and a web dashboard."
+readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE"]
+requires-python = ">=3.10"
+authors = [
+    { name = "jacklxc" },
+]
+keywords = ["research", "literature-review", "arxiv", "openalex", "semantic-scholar", "llm", "agents"]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Science/Research",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+]
+dependencies = [
+    "requests>=2.28",
+]
+
+[project.optional-dependencies]
+dashboard = [
+    "flask>=3.0",
+]
+pdf = [
+    "pymupdf>=1.24",
+    "pypdf>=4.0",
+]
+all = [
+    "flask>=3.0",
+    "pymupdf>=1.24",
+    "pypdf>=4.0",
+]
+dev = [
+    "pytest>=7",
+    "flask>=3.0",
+    "pypdf>=4.0",
+]
+
+[project.scripts]
+paper-signal = "paper_signal.daily_pipeline:_cli_dispatch"
+paper-signal-dashboard = "paper_signal.dashboard:main"
+paper-signal-profile = "paper_signal.profile:main"
+paper-signal-db = "paper_signal.db:_cli_dispatch"
+
+[project.urls]
+Homepage = "https://github.com/jacklxc/paper-signal"
+Repository = "https://github.com/jacklxc/paper-signal"
+
+[tool.setuptools.packages.find]
+include = ["paper_signal*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
+addopts = "-v --tb=short"
