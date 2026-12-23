@@ -1,5 +1,7 @@
 # paper-signal
 
+🌐 **English** | [中文](README.zh.md) | [日本語](README.ja.md)
+
 An **attention-first** literature discovery pipeline and local web dashboard for researchers. Instead of dumping dozens of keyword-matched papers into your inbox every day, `paper-signal` separates **topic relevance** from **true read value** — surfacing at most **0–3 `must_read` papers** plus concise cross-paper **macro learnings**, while archiving everything else cleanly in SQLite.
 
 Decoupled from any single LLM vendor or agent framework: run it with a local model (llama.cpp / NInfer / Ollama / vLLM), automatic cloud fallback (e.g. Meta Muse Ember via Responses API), plain `cron`/`launchd`, or an agent orchestrator.
